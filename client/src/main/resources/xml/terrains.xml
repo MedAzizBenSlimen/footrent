@@ -1,0 +1,5 @@
+<terrains>
+  <terrain id="1"><nom>Alpha Arena</nom><type>5v5</type><prixHoraire>40.000</prixHoraire><actif>true</actif></terrain>
+  <terrain id="2"><nom>Sfax Seven</nom><type>7v7</type><prixHoraire>65.000</prixHoraire><actif>true</actif></terrain>
+  <terrain id="3"><nom>Oasis Foot</nom><type>5v5</type><prixHoraire>45.000</prixHoraire><actif>false</actif></terrain>
+</terrains>

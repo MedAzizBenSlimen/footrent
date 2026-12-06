@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.3 git-revision#a57c222. --><xs:schema xmlns:tns="https://footrent.tn/soap" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="https://footrent.tn/soap">
+
+<xs:element name="ReservationFault" nillable="true" type="tns:detail"/>
+
+<xs:element name="calculerPrix" type="tns:calculerPrix"/>
+
+<xs:element name="calculerPrixResponse" type="tns:calculerPrixResponse"/>
+
+<xs:element name="devisReservation" type="tns:devisReservation"/>
+
+<xs:element name="verifierDisponibilite" type="tns:verifierDisponibilite"/>
+
+<xs:element name="verifierDisponibiliteResponse" type="tns:verifierDisponibiliteResponse"/>
+
+<xs:complexType name="calculerPrix">
+<xs:sequence>
+<xs:element name="terrainId" type="xs:long"/>
+<xs:element name="duree" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculerPrixResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:devisReservation" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="devisReservation">
+<xs:sequence>
+<xs:element name="nomTerrain" type="xs:string" minOccurs="0"/>
+<xs:element name="prixHoraire" type="xs:decimal" minOccurs="0"/>
+<xs:element name="duree" type="xs:int"/>
+<xs:element name="prixTotal" type="xs:decimal" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="detail">
+<xs:sequence>
+<xs:element name="statut" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierDisponibilite">
+<xs:sequence>
+<xs:element name="terrainId" type="xs:long"/>
+<xs:element name="date" type="xs:string" minOccurs="0"/>
+<xs:element name="heureDebut" type="xs:string" minOccurs="0"/>
+<xs:element name="duree" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierDisponibiliteResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<BorderPane fx:id="racine" xmlns:fx="http://javafx.com/fxml/1" fx:controller="tn.footrent.client.Controleur" stylesheets="@footrent.css">
+  <left>
+    <VBox styleClass="rail" spacing="9">
+      <VBox styleClass="brand-area" spacing="5">
+        <StackPane styleClass="crest"><Label text="FR" styleClass="crest-text"/></StackPane>
+        <Label text="FOOTRENT" styleClass="brand"/>
+        <Label text="MARSEILLE EDITION" styleClass="edition"/>
+      </VBox>
+      <Button fx:id="navDashboard" text="Tableau de bord" onAction="#afficherDashboard" styleClass="nav" graphicTextGap="11">
+        <graphic><SVGPath styleClass="nav-icon" content="M1 1 H7 V7 H1 Z M10 1 H16 V7 H10 Z M1 10 H7 V16 H1 Z M10 10 H16 V16 H10 Z"/></graphic>
+      </Button>
+      <Button fx:id="navTerrains" text="Terrains" onAction="#afficherTerrains" styleClass="nav" graphicTextGap="11">
+        <graphic><SVGPath styleClass="nav-icon" content="M1 2 H16 V15 H1 Z M8.5 2 V15 M8.5 6 A2.5 2.5 0 1 1 8.5 11 A2.5 2.5 0 1 1 8.5 6 M1 6 H4 V11 H1 M16 6 H13 V11 H16"/></graphic>
+      </Button>
+      <Button fx:id="navReservations" text="Réservations" onAction="#afficherReservations" styleClass="nav" graphicTextGap="11">
+        <graphic><SVGPath styleClass="nav-icon" content="M2 4 H15 V15 H2 Z M2 7 H15 M5 2 V5 M12 2 V5 M5 10 H7 M9 10 H11"/></graphic>
+      </Button>
+      <Button fx:id="navXml" text="XML Studio" onAction="#afficherXml" styleClass="nav" graphicTextGap="11">
+        <graphic><SVGPath styleClass="nav-icon" content="M5 4 L1 8.5 L5 13 M12 4 L16 8.5 L12 13 M10 3 L7 14"/></graphic>
+      </Button>
+      <Region VBox.vgrow="ALWAYS"/>
+      <VBox styleClass="rail-footer" spacing="7">
+        <Label text="DROIT AU BUT" styleClass="slogan"/>
+        <Label text="Projet académique non officiel, sans affiliation à l’Olympique de Marseille." wrapText="true" styleClass="rail-note"/>
+      </VBox>
+    </VBox>
+  </left>
+  <center>
+    <BorderPane>
+      <top><HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="titrePage" styleClass="heading" text="Tableau de bord" wrapText="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="↻  Vérifier les services" onAction="#verifierServices" styleClass="secondary,request"/>
+      </HBox></top>
+      <center>
+        <StackPane fx:id="contenu">
+          <ScrollPane fx:id="defilement" fitToWidth="true" hbarPolicy="NEVER" pannable="false">
+            <StackPane>
+<VBox fx:id="dashboardVue" spacing="15" styleClass="page">
+<VBox fx:id="hero" styleClass="hero" spacing="9">
+<Label text="DROIT AU BUT" styleClass="hero-kicker"/>
+<Label text="Bienvenue sur FootRent" styleClass="hero-title"/>
+<Label text="Gérez vos terrains et vos créneaux de football." styleClass="hero-copy"/>
+<Button text="Nouvelle réservation  →" onAction="#nouvelleReservation" styleClass="hero-action,request"/>
+</VBox>
+<HBox spacing="12"><VBox styleClass="kpi" spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="Terrains" styleClass="kpi-label"/><Label fx:id="kpiTerrains" styleClass="kpi-value" text="—" wrapText="true"/></VBox><VBox styleClass="kpi" spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="Terrains actifs" styleClass="kpi-label"/><Label fx:id="kpiActifs" styleClass="kpi-value" text="—" wrapText="true"/></VBox><VBox styleClass="kpi" spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="Réservations" styleClass="kpi-label"/><Label fx:id="kpiReservations" styleClass="kpi-value" text="—" wrapText="true"/></VBox><VBox styleClass="kpi" spacing="8" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="Montant des réservations" styleClass="kpi-label"/><Label fx:id="kpiMontant" styleClass="kpi-value" text="—" wrapText="true"/></VBox></HBox>
+<VBox spacing="7" styleClass="card">
+<Label text="Réservations récentes" styleClass="card-title"/>
+<TableView fx:id="recentes" prefHeight="201"><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy></TableView>
+</VBox>
+</VBox>
+<VBox fx:id="terrainsVue" spacing="15" styleClass="page">
+<Label text="Consultez le catalogue et gérez les tarifs de vos terrains." styleClass="description"/>
+<VBox spacing="7" styleClass="card">
+<Label text="Catalogue des terrains" styleClass="card-title"/>
+<FlowPane hgap="9" vgap="8">
+<TextField fx:id="recherche" promptText="Rechercher un terrain" prefWidth="225"/>
+<ComboBox fx:id="filtreType" prefWidth="112" maxWidth="Infinity"/>
+<ComboBox fx:id="filtreActif" prefWidth="125" maxWidth="Infinity"/>
+<Button text="Actualiser" onAction="#actualiserTerrains" styleClass="secondary,request"/>
+</FlowPane>
+<TableView fx:id="terrains" prefHeight="259"><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy></TableView>
+</VBox>
+<VBox spacing="7" styleClass="card">
+<Label text="Fiche terrain" styleClass="card-title"/>
+<FlowPane hgap="9" vgap="8">
+<VBox spacing="7" styleClass="field">
+<Label text="Nom du terrain" styleClass="field-label"/>
+<TextField fx:id="nomTerrain" promptText="Ex. Alpha Arena" prefWidth="205"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Format" styleClass="field-label"/>
+<ComboBox fx:id="type" prefWidth="98" maxWidth="Infinity"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Tarif horaire (DT)" styleClass="field-label"/>
+<TextField fx:id="tarif" promptText="Ex. 40,000" prefWidth="134"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Statut" styleClass="field-label"/>
+<CheckBox fx:id="actif" text="Actif" selected="true"/>
+</VBox>
+</FlowPane>
+<FlowPane hgap="9" vgap="8">
+<Button text="Ajouter un terrain" onAction="#ajouterTerrain" styleClass="primary,request"/>
+<Button text="Modifier" onAction="#modifierTerrain" styleClass="secondary,request"/>
+<Button text="Supprimer" onAction="#supprimerTerrain" styleClass="danger,request"/>
+</FlowPane>
+</VBox>
+</VBox>
+<VBox fx:id="reservationsVue" spacing="15" styleClass="page">
+<Label text="Planifiez les créneaux et retrouvez les réservations enregistrées." styleClass="description"/>
+<HBox spacing="12" alignment="TOP_LEFT">
+<VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" minWidth="0">
+  <Label text="Nouvelle réservation" styleClass="card-title"/>
+  <FlowPane hgap="9" vgap="8">
+<VBox spacing="7" styleClass="field">
+<Label text="Nom du client" styleClass="field-label"/>
+<TextField fx:id="client" promptText="Ex. Équipe Étoile" prefWidth="175"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Terrain" styleClass="field-label"/>
+<ComboBox fx:id="terrain" prefWidth="205" maxWidth="Infinity"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Date" styleClass="field-label"/>
+<DatePicker fx:id="date" editable="false" prefWidth="147"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Heure de début" styleClass="field-label"/>
+<TextField fx:id="heure" promptText="HH:00" prefWidth="107"/>
+</VBox>
+<VBox spacing="7" styleClass="field">
+<Label text="Durée (h)" styleClass="field-label"/>
+<ComboBox fx:id="duree" prefWidth="83" maxWidth="Infinity"/>
+</VBox>
+</FlowPane>
+  <FlowPane hgap="9" vgap="8">
+<Button text="Calculer le prix" onAction="#calculerPrix" styleClass="secondary,request"/>
+<Button text="Vérifier la disponibilité" onAction="#disponibilite" styleClass="secondary,request"/>
+<Button text="Réserver" onAction="#reserver" styleClass="primary,request"/>
+</FlowPane>
+</VBox>
+<VBox styleClass="summary" spacing="8">
+  <Label text="Récapitulatif" styleClass="summary-title"/>
+  <Label fx:id="resumeTerrain" styleClass="summary-field" text="Choisir un terrain" wrapText="true"/>
+  <Label fx:id="resumeCreneau" styleClass="summary-field" text="—" wrapText="true"/>
+  <Label fx:id="resumeTarif" styleClass="summary-muted" text="Tarif horaire · —" wrapText="true"/>
+  <HBox spacing="10" alignment="CENTER_LEFT">
+<Label text="Total" styleClass="summary-muted"/>
+<Label fx:id="total" styleClass="summary-total" text="—" wrapText="true"/>
+</HBox>
+  <Label fx:id="resumeDisponibilite" styleClass="availability" text="Créneau à vérifier" wrapText="true"/>
+</VBox>
+</HBox>
+<VBox spacing="7" styleClass="card">
+<Label text="Planning des réservations" styleClass="card-title"/>
+<TableView fx:id="reservations" prefHeight="216"><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy></TableView>
+<FlowPane hgap="9" vgap="8">
+<Button text="Nouvelle réservation" onAction="#viderReservation" styleClass="secondary,request"/>
+<Button text="Modifier" onAction="#modifierReservation" styleClass="secondary,request"/>
+<Button text="Supprimer" onAction="#supprimerReservation" styleClass="danger,request"/>
+<Button text="Actualiser" onAction="#actualiserReservations" styleClass="secondary,request"/>
+</FlowPane>
+</VBox>
+</VBox>
+<VBox fx:id="xmlVue" spacing="15" styleClass="page">
+<Label text="Validation et interrogation des données XML." styleClass="description"/>
+<VBox spacing="7" styleClass="card">
+<Label text="Fichier XML et validation XSD" styleClass="card-title"/>
+<FlowPane hgap="9" vgap="8">
+<Button text="Charger terrains.xml" onAction="#exempleXml" styleClass="primary,request"/>
+<Button text="Ouvrir un fichier" onAction="#ouvrirXml" styleClass="secondary,request"/>
+<Button text="Valider XSD" onAction="#validerXml" styleClass="secondary,request"/>
+</FlowPane>
+<HBox spacing="10" alignment="CENTER_LEFT">
+<Label fx:id="fichierXml" styleClass="muted" text="Aucun fichier chargé" wrapText="true"/>
+<Label fx:id="etatXml" styleClass="xml-state" text="À valider" wrapText="true"/>
+</HBox>
+<TextArea fx:id="apercuXml" editable="false" styleClass="code-view" prefRowCount="6" promptText="Contenu du fichier XML"/>
+</VBox>
+<VBox spacing="7" styleClass="card">
+<Label text="Requêtes XPath" styleClass="card-title"/>
+<FlowPane hgap="9" vgap="8">
+<ComboBox fx:id="requete" prefWidth="205" maxWidth="Infinity"/>
+<Button text="Exécuter XPath" onAction="#chercherXml" styleClass="primary,request"/>
+</FlowPane>
+<TextArea fx:id="resultatXml" editable="false" wrapText="true" styleClass="code-view" prefRowCount="5" promptText="Résultat de la validation ou de la requête"/>
+</VBox>
+</VBox>
+            </StackPane>
+          </ScrollPane>
+          <Label fx:id="toast" styleClass="toast" wrapText="true" maxWidth="420" visible="false" managed="false" mouseTransparent="true" StackPane.alignment="BOTTOM_RIGHT"/>
+        </StackPane>
+      </center>
+      <bottom>
+        <HBox styleClass="statusbar" spacing="14" alignment="CENTER_LEFT">
+          <ProgressIndicator fx:id="progression" prefWidth="16" prefHeight="16" maxWidth="16" maxHeight="16" visible="false" managed="false"/>
+          <Label fx:id="statut" styleClass="status-text" text="Prêt." wrapText="true"/>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Label fx:id="etatRest" styleClass="service-state" text="REST · À vérifier" wrapText="true"/>
+          <Label fx:id="etatSoap" styleClass="service-state" text="SOAP · À vérifier" wrapText="true"/>
+        </HBox>
+      </bottom>
+    </BorderPane>
+  </center>
+</BorderPane>

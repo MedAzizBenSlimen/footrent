@@ -1,0 +1,13 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>tn.footrent</groupId><artifactId>footrent</artifactId><version>1.0.0</version></parent>
+  <artifactId>client</artifactId><packaging>jar</packaging>
+  <dependencies><dependency><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-rt</artifactId><version>4.0.3</version></dependency><dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.18.3</version></dependency><dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>17.0.14</version></dependency><dependency><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId><version>17.0.14</version></dependency></dependencies><build><plugins><plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>tn.footrent.client.FootRentApp</mainClass></configuration></plugin></plugins></build>
+  <profiles><profile><id>proxy</id><build><plugins><plugin><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-maven-plugin</artifactId><version>4.0.3</version><configuration>
+    <wsdlDirectory>${project.basedir}/src/main/resources/contrat</wsdlDirectory>
+    <wsdlFiles><wsdlFile>reservation.wsdl</wsdlFile></wsdlFiles>
+    <wsdlLocation>/contrat/reservation.wsdl</wsdlLocation>
+    <packageName>tn.footrent.proxy</packageName>
+    <sourceDestDir>${project.basedir}/src/main/java</sourceDestDir>
+  </configuration></plugin></plugins></build></profile></profiles>
+</project>

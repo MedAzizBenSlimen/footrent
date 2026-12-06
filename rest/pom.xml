@@ -1,0 +1,6 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>tn.footrent</groupId><artifactId>footrent</artifactId><version>1.0.0</version></parent>
+  <artifactId>rest</artifactId><packaging>war</packaging>
+  <dependencies><dependency><groupId>tn.footrent</groupId><artifactId>commun</artifactId><version>1.0.0</version></dependency><dependency><groupId>org.glassfish.jersey.containers</groupId><artifactId>jersey-container-servlet</artifactId><version>3.1.10</version></dependency><dependency><groupId>org.glassfish.jersey.inject</groupId><artifactId>jersey-hk2</artifactId><version>3.1.10</version></dependency><dependency><groupId>org.glassfish.jersey.media</groupId><artifactId>jersey-media-json-jackson</artifactId><version>3.1.10</version></dependency></dependencies><build><finalName>footrent</finalName><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version></plugin></plugins></build>
+</project>
